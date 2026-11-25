@@ -4,7 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { CarService } from '../../services/car.service';
-import { Car } from '../../models/car.model';
+import { Car } from '../../../models/car.model';
 import { LoadState, withLoadState } from '../../../../shared/load-state';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
