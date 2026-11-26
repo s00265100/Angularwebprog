@@ -3,7 +3,7 @@ import { Component, inject, signal, input, OnInit } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { CarService } from '../../services/car.service';
-import { CreateCarDto } from '../../../models/car.model';
+import { CreateCarDto } from '../../../../core/models/car.model';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
