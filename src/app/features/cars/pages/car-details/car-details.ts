@@ -1,13 +1,13 @@
-
 import { Component, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 import { CarService } from '../../services/car.service';
-import { Car } from '../../../models/car.model';
+import { Car } from '../../../../core/models/car.model';
 import { LoadState, withLoadState } from '../../../../shared/load-state';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
+import { AuthCustomService } from '../../../../core/auth/authCustom.service';
 
 @Component({
   selector: 'app-car-details',
@@ -19,6 +19,9 @@ export class CarDetails {
 
   private readonly router = inject(Router);
   private carService = inject(CarService);
+
+  private authService = inject(AuthCustomService);
+  isAuthenticated = this.authService.isAuthenticated;
 
   readonly id = input.required<string>();
 

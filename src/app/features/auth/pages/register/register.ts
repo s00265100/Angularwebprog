@@ -1,39 +1,37 @@
-import { Component,inject,signal,input,OnInit } from '@angular/core';
-import { FormBuilder,ReactiveFormsModule,Validators } from '@angular/forms';
-import { Router,RouterLink } from '@angular/router';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatProgressBarModule } from '@angular/material/progress-bar';
-import { notBlank } from '../../../../shared/validators/not-blank.validator';
+import { Component, inject } from '@angular/core';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AuthCustomService } from '../../../../core/auth/authCustom.service';
+import { RegisterUserDto } from '../../../../core/models/user.model';
+
 @Component({
   selector: 'app-register',
-  imports: [ReactiveFormsModule, RouterLink, MatFormFieldModule, MatInputModule, MatButtonModule, MatProgressBarModule],
+  imports: [ReactiveFormsModule],
   templateUrl: './register.html',
-  styleUrl: './register.css',
+  styleUrl: './register.css'
 })
-export class Register implements OnInit {
-saving=signal(false);
-saveError=signal<string|null>(null);
+export class Register {
 
-private fb =inject (FormBuilder);
-private router= inject (Router);
-private snackBar=inject(MatSnackBar);
+  private fb = inject(NonNullableFormBuilder);
+  private authService = inject(AuthCustomService);
 
-readonly id=input<string>();
-readonly currentYear=new Date().getFullYear;
-
-
-
-
-}
-Register  =  ({
-    fname:['',[Validators.required,Validators.minLength(3),Validators.max(10),notBlank]],
-    sname:['',[Validators.required,Validators.minLength(3),Validators.max(10),notBlank]],
-    make: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(30), notBlank]],
-    model: ['', [Validators.required, Validators.maxLength(30), notBlank]],
-    year: this.fb.control<number | null>(null, [Validators.min(1950), Validators.max(this.currentYear + 1)])
+  registerForm = this.fb.group({
+    name: ['', Validators.required],
+    email: ['', [Validators.required, Validators.email]],
+    password: ['', [Validators.required, Validators.minLength(6)]]
   });
 
-  
+  onSubmit(): void {
+    if (this.registerForm.invalid) return;
+
+    const user: RegisterUserDto = this.registerForm.getRawValue();
+
+    this.authService.addUser(user).subscribe({
+      next: (response) => {
+        console.log('User registered', response);
+      },
+      error: (error) => {
+        console.log(error);
+      }
+    });
+  }
+}

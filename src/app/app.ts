@@ -4,6 +4,7 @@ import { CarList } from './features/cars/pages/car-list/car-list';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
 import { RouterLink } from '@angular/router';
+import { Login } from './features/auth/pages/login/login';
 @Component({
   selector: 'app-root',
   imports: [RouterOutlet, CarList, MatToolbarModule, MatButtonModule, RouterLink],
