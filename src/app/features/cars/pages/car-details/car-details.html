@@ -1,4 +1,3 @@
-
 <h2>Car Details</h2>
 
 @let s = state();
@@ -12,7 +11,9 @@
 }
 
 @if (s.status === 'loaded') {
+
   <mat-card appearance="outlined">
+
     <mat-card-header>
       <mat-card-title>
         {{ s.data.make }} {{ s.data.model }}
@@ -24,17 +25,29 @@
     </mat-card-content>
 
     <mat-card-actions>
-      <a matButton="filled" [routerLink]="['/cars', s.data._id, 'edit']">
-        Edit
-      </a>
-      <button matButton="outlined"
-        (click)="deleteCar(s.data)"
-        [disabled]="deleting()">
-  {{ deleting() ? 'Deleting...' : 'Delete' }}
-</button>
-@if (deleteError()) {
-  <p class="error">{{ deleteError() }}</p>
-}
+
+      @if (isAuthenticated()) {
+
+        <a
+          matButton="filled"
+          [routerLink]="['/cars', s.data._id, 'edit']">
+          Edit
+        </a>
+
+        <button
+          matButton="outlined"
+          (click)="deleteCar(s.data)"
+          [disabled]="deleting()">
+          {{ deleting() ? 'Deleting...' : 'Delete' }}
+        </button>
+
+      }
+
     </mat-card-actions>
+
+    @if (deleteError()) {
+      <p class="error">{{ deleteError() }}</p>
+    }
+
   </mat-card>
 }
