@@ -1,9 +1,8 @@
-<mat-toolbar color="primary">
-  <span>Angular Web Programming Worksheets</span>
-
-  <a mat-button routerLink="/cars">Car List</a>
-  <a mat-button routerLink="/cars/new">Add Car</a>
-</mat-toolbar>
-
+@if (auth.isAuthenticated()) {
+  <span>{{ auth.currentUser()?.email }}</span>
+  <button mat-button (click)="auth.logout()">Logout</button>
+} @else {
+  <a mat-button routerLink="/login">Login</a>
+}
 
 <router-outlet />
